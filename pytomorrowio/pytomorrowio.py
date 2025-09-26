@@ -143,9 +143,9 @@ class TomorrowioV4:
         """
         Return the maximum number of requests per day.
 
-        Defaults to 100 as a safe fallback.
+        Defaults to 500 as that is tomorrow.io's current limit for the free API
         """
-        return self.rate_limits.get(HEADER_DAILY_API_LIMIT, 100)
+        return self.rate_limits.get(HEADER_DAILY_API_LIMIT, 500)
 
     @property
     def _remaining_requests_in_second(self) -> int:
